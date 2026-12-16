@@ -427,6 +427,19 @@ function setupUnifiedHeader() {
       <button class="header-consult" type="button" id="header-phone-btn" aria-expanded="false" aria-controls="header-phone-popup">전화상담</button>
       <span class="header-phone-popup" id="header-phone-popup">${phoneLinks}</span>
     </span>
+    <div class="header-search">
+      <div class="header-search-field" data-header-search-field hidden>
+        <label class="sr-only" for="header-search-input">사이트 검색</label>
+        <input id="header-search-input" class="header-search-input" type="search" placeholder="검색어를 입력하세요" autocomplete="off" />
+      </div>
+      <button type="button" class="header-search-toggle" data-header-search-toggle aria-expanded="false" aria-controls="header-search-input" aria-label="검색 열기">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+      </button>
+      <div class="header-search-results" data-header-search-results hidden role="listbox" aria-label="검색 결과"></div>
+    </div>
     <a class="btn btn-orange header-inquiry" href="contact">교육신청 / 문의</a>
     <a class="header-account" href="#" data-auth="login">로그인</a>
     <a class="header-account" href="#" data-auth="signup">회원가입</a>
@@ -495,6 +508,138 @@ function setupCounselButton() {
       phoneBtn.setAttribute("aria-expanded", "false");
     }
   });
+}
+
+const HEADER_SEARCH_PAGES = [
+  { kind: "페이지", title: "온코드랩의 철학", href: "greeting", text: "교육 철학" },
+  { kind: "페이지", title: "소개", href: "about", text: "대표 강사 박주라 백승희" },
+  { kind: "페이지", title: "교육 프로그램", href: "program", text: "에듀테크 피지컬 AI 생성형 AI 커리큘럼" },
+  { kind: "페이지", title: "Class", href: "class", text: "수업 강좌 수강" },
+  { kind: "페이지", title: "TEST", href: "diagnosis", text: "진단 평가 테스트" },
+  { kind: "페이지", title: "공지사항", href: "notice", text: "알림 안내" },
+  { kind: "페이지", title: "커뮤니티", href: "community", text: "후기 질문" },
+  { kind: "페이지", title: "강사신청", href: "instructor", text: "강사 지원" },
+  { kind: "페이지", title: "교육신청 / 문의", href: "contact", text: "상담 문의 신청" },
+  { kind: "페이지", title: "교원 과정", href: "teacher", text: "교사 연수 교원" },
+  { kind: "페이지", title: "학생 과정", href: "student", text: "초등 중등 학생" },
+];
+
+function headerSearchEntries() {
+  const pages = HEADER_SEARCH_PAGES;
+  const courseItems = (typeof courses !== "undefined" ? courses : []).map((item) => ({
+    kind: "프로그램",
+    title: item.title,
+    href: "program",
+    text: `${item.tag || ""} ${item.age || ""} ${item.track || ""}`,
+  }));
+  const classItems = (classCache || []).map((item) => ({
+    kind: "Class",
+    title: item.title,
+    href: `class-detail?id=${encodeURIComponent(item.id)}`,
+    text: `${item.summary || ""} ${item.status || ""}`,
+  }));
+  const testItems = (testCache || []).map((item) => ({
+    kind: "TEST",
+    title: item.title,
+    href: "diagnosis",
+    text: item.summary || "",
+  }));
+  const noticeItems = (noticeCache || []).map((item) => ({
+    kind: "공지",
+    title: item.title,
+    href: "notice",
+    text: "",
+  }));
+  return pages.concat(courseItems, classItems, testItems, noticeItems);
+}
+
+function filterHeaderSearch(query, entries = headerSearchEntries()) {
+  const q = String(query || "").trim().toLowerCase();
+  if (!q) return [];
+  return entries.filter((item) => `${item.title} ${item.text} ${item.kind}`.toLowerCase().includes(q)).slice(0, 8);
+}
+
+function setupHeaderSearch() {
+  const wrap = document.querySelector(".header-search");
+  const toggle = wrap?.querySelector("[data-header-search-toggle]");
+  const field = wrap?.querySelector("[data-header-search-field]");
+  const input = wrap?.querySelector("#header-search-input");
+  const results = wrap?.querySelector("[data-header-search-results]");
+  if (!wrap || !toggle || !field || !input || !results) return;
+
+  const setOpen = (open) => {
+    field.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "검색 닫기" : "검색 열기");
+    if (!open) {
+      results.hidden = true;
+      results.replaceChildren();
+      return;
+    }
+    input.focus();
+    renderHeaderSearchResults();
+  };
+
+  const renderHeaderSearchResults = () => {
+    const items = filterHeaderSearch(input.value);
+    if (!input.value.trim()) {
+      results.hidden = true;
+      results.replaceChildren();
+      return;
+    }
+    results.hidden = false;
+    if (!items.length) {
+      results.replaceChildren();
+      const empty = document.createElement("p");
+      empty.className = "header-search-empty";
+      empty.textContent = "검색 결과가 없습니다.";
+      results.append(empty);
+      return;
+    }
+    const list = document.createElement("div");
+    for (const item of items) {
+      const link = document.createElement("a");
+      link.className = "header-search-hit";
+      link.href = item.href;
+      link.setAttribute("role", "option");
+      const kind = document.createElement("small");
+      kind.textContent = item.kind;
+      const title = document.createElement("span");
+      title.textContent = item.title;
+      link.append(kind, title);
+      list.append(link);
+    }
+    results.replaceChildren(list);
+  };
+
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setOpen(field.hidden);
+  });
+  input.addEventListener("input", renderHeaderSearchResults);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false);
+      toggle.focus();
+    }
+    if (event.key === "Enter") {
+      const first = results.querySelector(".header-search-hit");
+      if (first) {
+        event.preventDefault();
+        location.href = first.getAttribute("href");
+      }
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!wrap.contains(event.target)) setOpen(false);
+  });
+  if (!classCache.length && !testCache.length && !noticeCache.length) {
+    api("/api/site-data?view=home&r=20261112-posters").then((data) => {
+      applyHomeData(data);
+      if (!field.hidden) renderHeaderSearchResults();
+    }).catch(() => {});
+  }
 }
 
 function toggleMenu() {
@@ -3438,6 +3583,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     preventPublicPageCopy();
     setupUnifiedHeader();
+    setupHeaderSearch();
     const initialBoardTab = new URLSearchParams(location.search).get("tab");
     if (["info", "review", "question"].includes(initialBoardTab)) communityTab = initialBoardTab;
     updateBoardNavigation();

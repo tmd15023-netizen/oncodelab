@@ -1750,6 +1750,69 @@ h3 { font-size: 22px; }
 .site-header .header-phone-popup.open { display: grid; gap: 2px; }
 .site-header .header-phone-popup a { display: block; padding: 9px 10px; border-radius: 7px; color: var(--navy); white-space: nowrap; }
 .site-header .header-phone-popup a:hover { background: var(--bg); }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.site-header .header-search { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+.site-header .header-search-field { display: flex; }
+.site-header .header-search-field[hidden] { display: none !important; }
+.site-header .header-search-input {
+  width: min(220px, 42vw);
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid #c7d8e8;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 14px;
+}
+.site-header .header-search-input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+.site-header .header-search-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  min-height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--navy);
+  cursor: pointer;
+}
+.site-header .header-search-toggle[aria-expanded="true"] { background: var(--bg); }
+.site-header .header-search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 80;
+  min-width: min(320px, 80vw);
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.site-header .header-search-results[hidden] { display: none !important; }
+.site-header .header-search-empty { margin: 0; padding: 10px 12px; color: var(--muted); font-size: 14px; }
+.site-header .header-search-hit {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  color: var(--navy);
+}
+.site-header .header-search-hit small { color: var(--muted); font-size: 12px; }
+.site-header .header-search-hit:hover { background: var(--bg); }
 .site-header .site-header-nav { border-top: 1px solid var(--line); }
 .site-header .nav { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1000px; margin: 0 auto; padding: 12px 0; gap: 12px; border: 0; }
 .site-header .nav-item > a, .site-header .nav-item > span { font-size: 22.5px; font-weight: 400; padding: 8px 6px; }
