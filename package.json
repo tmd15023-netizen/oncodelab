@@ -4,6 +4,8 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "build:programs": "node scripts/build-programs.js",
+    "test": "node --test",
     "server": "node server/index.js",
     "mongo:ping": "node server/ping.js"
   },
