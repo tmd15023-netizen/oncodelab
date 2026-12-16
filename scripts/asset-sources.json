@@ -1,0 +1,218 @@
+[
+  {
+    "id": "ebook",
+    "source": "codex-clipboard-81a1080f-9d06-45bf-84b1-aef4488a878c.png",
+    "sha256": "303d4af784480a0d873593f20ad99ad2f01d7a21be2672259e07d99dcfb2e0c7",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "ar-vr",
+    "source": "codex-clipboard-0df30fc5-3f47-4ac6-a09a-3eb2da0d5476.png",
+    "sha256": "25334975a61830a2be527d4ec17d6b6f8dd845a726b0c7e79fb75b9e8bfa5ba6",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "webtoon",
+    "source": "codex-clipboard-df042596-6022-47b6-b2eb-365c3231d01b.png",
+    "sha256": "94ad23dabdd17fd4236acae38ca3ac8e40c0ac4f0dce322d2687ecff7c0cf4aa",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "canva",
+    "source": "codex-clipboard-8e786b4f-efae-415c-be53-5695d158e1a8.png",
+    "sha256": "659df647c36f7440c0989330bc9517dabefc3e1f70718073b38f177ee1eba603",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "3d-modeling",
+    "source": "codex-clipboard-164f34c5-9024-421a-9188-880003700b29.png",
+    "sha256": "0ba2d511520b3054fc0343136cf70069fa2da3d301177773fc34874c4307759d",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "arduino-simulator",
+    "source": "codex-clipboard-26482376-6d12-4df7-9763-593a06df9f84.png",
+    "sha256": "426a06ff7a89c3c65d1d17781e56112e2a732a7b6c23fbe6f54371f8d91f9055",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "entry-ai",
+    "source": "codex-clipboard-72464660-937f-428f-bb8d-83d99f72e303.png",
+    "sha256": "5e5f8954f3d618a8e0672cde36039ee618ac7dae7311feb522fbbd14ada41089",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "vibe-developer",
+    "source": "codex-clipboard-d3163265-17e9-41d2-b710-72acc761b87e.png",
+    "sha256": "a9f187fcc0f7877d8bbcffb39ad214f9d78dc0a5631b525b0e3c5dcedec29d40",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "sw-ai",
+    "source": "codex-clipboard-fc3a543e-80b4-4169-a380-b77e2a694500.png",
+    "sha256": "d0a2f6d8b8a7b85131d9e0b7cb3c74d03c9a655488eb7c03d53aed30d16bc5e4",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "physical-ai",
+    "source": "codex-clipboard-1474d02a-071b-4c89-b8a5-f681b1d9e755.png",
+    "sha256": "19e9bdb2702ee5666c37e13294dbdf793a027afcaab603bc45e3badc681d0c3d",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "digital-literacy",
+    "source": "codex-clipboard-96b82978-6bbb-45ea-86e3-77fe88811863.png",
+    "sha256": "db0f47522ccf83c3d09eb7497cf25037360b9d130c4847c1fa1e2daaeabc295e",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "career-ai",
+    "source": "codex-clipboard-860b988c-06cb-417b-8068-4d740596d46f.png",
+    "sha256": "639a6f0f64ddb478981d7ba30eb6e67dfddc323b1d135d9dc77757ec32120760",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "vibe-web",
+    "source": "codex-clipboard-69889a04-6c5f-44ad-b146-5a59a01dc38f.png",
+    "sha256": "4bb4cba19955cc6c1d9569f554a998b624bbf0cd43fbeb84de52ec6710948253",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "digital-brochure",
+    "source": "codex-clipboard-b7c1b80d-458c-4e71-a607-949e67378198.png",
+    "sha256": "8d41f4acfbe4bb31673087cd5ba1dd3bd08a5c3fcdfd3d1903346374ff34965b",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "web-shop",
+    "source": "codex-clipboard-46b755fc-809a-406c-b485-e5e04d47930e.png",
+    "sha256": "ff6d6a5bf5a05b4055758d0724e3eb6cd2d29a5706f8591466b57e500e02be5a",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "custom-chatbot",
+    "source": "codex-clipboard-315a0ec7-e752-4770-8092-4a0e566d11a2.png",
+    "sha256": "951ab913c19ca70b02a107abf09a119410000041ff1a53a067c870ba4cf8291f",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "ai-logo-song",
+    "source": "codex-clipboard-4da605d3-8e98-42ab-aefc-f203cfa1aa3f.png",
+    "sha256": "996cd910753ab0450273672b079440e443d502a5f6b6cbc56dbed913143dd07f",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "ai-pot",
+    "source": "codex-clipboard-99db657c-a827-496e-bd36-c2874f80382a.png",
+    "sha256": "7783356d3e8a107db88b1f52e840bf5fdda5b3c3f218482caac072cccc5d2816",
+    "kind": "provided-banner"
+  },
+  {
+    "id": "meeting-notes",
+    "source": "온코드랩_교육계획안_2-10페이지.pdf",
+    "printedPage": 9,
+    "clipPoints": [
+      53,
+      113,
+      159,
+      213
+    ],
+    "kind": "source-illustration"
+  },
+  {
+    "id": "ai-documents",
+    "source": "온코드랩_교육계획안_2-10페이지.pdf",
+    "printedPage": 9,
+    "clipPoints": [
+      53,
+      500,
+      159,
+      578
+    ],
+    "kind": "source-illustration"
+  },
+  {
+    "id": "ai-poster",
+    "source": "온코드랩_교육계획안_2-10페이지.pdf",
+    "printedPage": 10,
+    "clipPoints": [
+      53,
+      114,
+      159,
+      194
+    ],
+    "kind": "source-illustration"
+  },
+  {
+    "id": "sns-marketing",
+    "source": "온코드랩_교육계획안_2-10페이지.pdf",
+    "printedPage": 10,
+    "clipPoints": [
+      53,
+      394,
+      159,
+      475
+    ],
+    "kind": "source-illustration"
+  },
+  {
+    "id": "vrew-video",
+    "source": "온코드랩_교육계획안_2-10페이지.pdf",
+    "printedPage": 10,
+    "clipPoints": [
+      53,
+      534,
+      159,
+      614
+    ],
+    "kind": "source-illustration"
+  },
+  {
+    "id": "camp-sdgs",
+    "source": "온코드랩_교육계획안_2-10페이지.pdf",
+    "printedPage": 6,
+    "clipPoints": [
+      56,
+      180,
+      295,
+      315
+    ],
+    "kind": "source-photo"
+  },
+  {
+    "id": "camp-arduino",
+    "source": "온코드랩_교육계획안_2-10페이지.pdf",
+    "printedPage": 6,
+    "clipPoints": [
+      56,
+      527,
+      295,
+      660
+    ],
+    "kind": "source-photo"
+  },
+  {
+    "id": "camp-open-data",
+    "source": "온코드랩_교육계획안_2-10페이지.pdf",
+    "printedPage": 7,
+    "clipPoints": [
+      56,
+      180,
+      295,
+      315
+    ],
+    "kind": "source-photo"
+  },
+  {
+    "id": "camp-novel-engineering",
+    "source": "온코드랩_교육계획안_2-10페이지.pdf",
+    "printedPage": 7,
+    "clipPoints": [
+      56,
+      527,
+      295,
+      660
+    ],
+    "kind": "source-photo"
+  }
+]

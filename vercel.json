@@ -1,60 +1,439 @@
 {
-  "regions": ["icn1"],
+  "regions": [
+    "icn1"
+  ],
   "functions": {
     "api/index.js": {
       "maxDuration": 60
     }
   },
   "redirects": [
-    { "source": "/index", "destination": "/", "permanent": true },
-    { "source": "/index.html", "destination": "/", "permanent": true },
-    { "source": "/about.html", "destination": "/about", "permanent": true },
-    { "source": "/admin.html", "destination": "/admin", "permanent": true },
-    { "source": "/class.html", "destination": "/class", "permanent": true },
-    { "source": "/class-detail.html", "destination": "/class-detail", "permanent": true },
-    { "source": "/community.html", "destination": "/community", "permanent": true },
-    { "source": "/contact.html", "destination": "/contact", "permanent": true },
-    { "source": "/diagnosis.html", "destination": "/diagnosis", "permanent": true },
-    { "source": "/greeting.html", "destination": "/greeting", "permanent": true },
-    { "source": "/history.html", "destination": "/history", "permanent": true },
-    { "source": "/instructor.html", "destination": "/instructor", "permanent": true },
-    { "source": "/mypage.html", "destination": "/mypage", "permanent": true },
-    { "source": "/notice.html", "destination": "/notice", "permanent": true },
-    { "source": "/program.html", "destination": "/program", "permanent": true },
-    { "source": "/student.html", "destination": "/student", "permanent": true },
-    { "source": "/teacher.html", "destination": "/teacher", "permanent": true }
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/admin.html",
+      "destination": "/admin",
+      "permanent": true
+    },
+    {
+      "source": "/class.html",
+      "destination": "/class",
+      "permanent": true
+    },
+    {
+      "source": "/class-detail.html",
+      "destination": "/class-detail",
+      "permanent": true
+    },
+    {
+      "source": "/community.html",
+      "destination": "/community",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/diagnosis.html",
+      "destination": "/diagnosis",
+      "permanent": true
+    },
+    {
+      "source": "/greeting.html",
+      "destination": "/greeting",
+      "permanent": true
+    },
+    {
+      "source": "/history.html",
+      "destination": "/history",
+      "permanent": true
+    },
+    {
+      "source": "/instructor.html",
+      "destination": "/instructor",
+      "permanent": true
+    },
+    {
+      "source": "/mypage.html",
+      "destination": "/mypage",
+      "permanent": true
+    },
+    {
+      "source": "/notice.html",
+      "destination": "/notice",
+      "permanent": true
+    },
+    {
+      "source": "/program.html",
+      "destination": "/program",
+      "permanent": true
+    },
+    {
+      "source": "/student.html",
+      "destination": "/student",
+      "permanent": true
+    },
+    {
+      "source": "/teacher.html",
+      "destination": "/teacher",
+      "permanent": true
+    },
+    {
+      "source": "/program-ar-vr.html",
+      "destination": "/program-ar-vr",
+      "permanent": true
+    },
+    {
+      "source": "/program-webtoon.html",
+      "destination": "/program-webtoon",
+      "permanent": true
+    },
+    {
+      "source": "/program-canva.html",
+      "destination": "/program-canva",
+      "permanent": true
+    },
+    {
+      "source": "/program-3d-modeling.html",
+      "destination": "/program-3d-modeling",
+      "permanent": true
+    },
+    {
+      "source": "/program-arduino-simulator.html",
+      "destination": "/program-arduino-simulator",
+      "permanent": true
+    },
+    {
+      "source": "/program-entry-ai.html",
+      "destination": "/program-entry-ai",
+      "permanent": true
+    },
+    {
+      "source": "/program-vibe-developer.html",
+      "destination": "/program-vibe-developer",
+      "permanent": true
+    },
+    {
+      "source": "/program-sw-ai.html",
+      "destination": "/program-sw-ai",
+      "permanent": true
+    },
+    {
+      "source": "/program-digital-literacy.html",
+      "destination": "/program-digital-literacy",
+      "permanent": true
+    },
+    {
+      "source": "/program-physical-ai.html",
+      "destination": "/program-physical-ai",
+      "permanent": true
+    },
+    {
+      "source": "/program-career-ai.html",
+      "destination": "/program-career-ai",
+      "permanent": true
+    },
+    {
+      "source": "/program-ai-pot.html",
+      "destination": "/program-ai-pot",
+      "permanent": true
+    },
+    {
+      "source": "/program-vibe-web.html",
+      "destination": "/program-vibe-web",
+      "permanent": true
+    },
+    {
+      "source": "/program-web-shop.html",
+      "destination": "/program-web-shop",
+      "permanent": true
+    },
+    {
+      "source": "/program-digital-brochure.html",
+      "destination": "/program-digital-brochure",
+      "permanent": true
+    },
+    {
+      "source": "/program-meeting-notes.html",
+      "destination": "/program-meeting-notes",
+      "permanent": true
+    },
+    {
+      "source": "/program-custom-chatbot.html",
+      "destination": "/program-custom-chatbot",
+      "permanent": true
+    },
+    {
+      "source": "/program-ai-documents.html",
+      "destination": "/program-ai-documents",
+      "permanent": true
+    },
+    {
+      "source": "/program-ai-poster.html",
+      "destination": "/program-ai-poster",
+      "permanent": true
+    },
+    {
+      "source": "/program-ai-logo-song.html",
+      "destination": "/program-ai-logo-song",
+      "permanent": true
+    },
+    {
+      "source": "/program-sns-marketing.html",
+      "destination": "/program-sns-marketing",
+      "permanent": true
+    },
+    {
+      "source": "/program-vrew-video.html",
+      "destination": "/program-vrew-video",
+      "permanent": true
+    },
+    {
+      "source": "/program-ebook.html",
+      "destination": "/program-ebook",
+      "permanent": true
+    },
+    {
+      "source": "/program-camp-sdgs.html",
+      "destination": "/program-camp-sdgs",
+      "permanent": true
+    },
+    {
+      "source": "/program-camp-arduino.html",
+      "destination": "/program-camp-arduino",
+      "permanent": true
+    },
+    {
+      "source": "/program-camp-open-data.html",
+      "destination": "/program-camp-open-data",
+      "permanent": true
+    },
+    {
+      "source": "/program-camp-novel-engineering.html",
+      "destination": "/program-camp-novel-engineering",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/images/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     },
     {
       "source": "/css/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
     },
     {
       "source": "/js/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
     }
   ],
   "rewrites": [
-    { "source": "/api/:path*", "destination": "/api/index" },
-    { "source": "/uploads/:path*", "destination": "/api/index" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/admin", "destination": "/admin.html" },
-    { "source": "/class", "destination": "/class.html" },
-    { "source": "/class-detail", "destination": "/class-detail.html" },
-    { "source": "/community", "destination": "/community.html" },
-    { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/diagnosis", "destination": "/diagnosis.html" },
-    { "source": "/greeting", "destination": "/greeting.html" },
-    { "source": "/history", "destination": "/history.html" },
-    { "source": "/instructor", "destination": "/instructor.html" },
-    { "source": "/mypage", "destination": "/mypage.html" },
-    { "source": "/notice", "destination": "/notice.html" },
-    { "source": "/program", "destination": "/program.html" },
-    { "source": "/student", "destination": "/student.html" },
-    { "source": "/teacher", "destination": "/teacher.html" }
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/uploads/:path*",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/admin.html"
+    },
+    {
+      "source": "/class",
+      "destination": "/class.html"
+    },
+    {
+      "source": "/class-detail",
+      "destination": "/class-detail.html"
+    },
+    {
+      "source": "/community",
+      "destination": "/community.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/diagnosis",
+      "destination": "/diagnosis.html"
+    },
+    {
+      "source": "/greeting",
+      "destination": "/greeting.html"
+    },
+    {
+      "source": "/history",
+      "destination": "/history.html"
+    },
+    {
+      "source": "/instructor",
+      "destination": "/instructor.html"
+    },
+    {
+      "source": "/mypage",
+      "destination": "/mypage.html"
+    },
+    {
+      "source": "/notice",
+      "destination": "/notice.html"
+    },
+    {
+      "source": "/program",
+      "destination": "/program.html"
+    },
+    {
+      "source": "/student",
+      "destination": "/student.html"
+    },
+    {
+      "source": "/teacher",
+      "destination": "/teacher.html"
+    },
+    {
+      "source": "/program-ar-vr",
+      "destination": "/program-ar-vr.html"
+    },
+    {
+      "source": "/program-webtoon",
+      "destination": "/program-webtoon.html"
+    },
+    {
+      "source": "/program-canva",
+      "destination": "/program-canva.html"
+    },
+    {
+      "source": "/program-3d-modeling",
+      "destination": "/program-3d-modeling.html"
+    },
+    {
+      "source": "/program-arduino-simulator",
+      "destination": "/program-arduino-simulator.html"
+    },
+    {
+      "source": "/program-entry-ai",
+      "destination": "/program-entry-ai.html"
+    },
+    {
+      "source": "/program-vibe-developer",
+      "destination": "/program-vibe-developer.html"
+    },
+    {
+      "source": "/program-sw-ai",
+      "destination": "/program-sw-ai.html"
+    },
+    {
+      "source": "/program-digital-literacy",
+      "destination": "/program-digital-literacy.html"
+    },
+    {
+      "source": "/program-physical-ai",
+      "destination": "/program-physical-ai.html"
+    },
+    {
+      "source": "/program-career-ai",
+      "destination": "/program-career-ai.html"
+    },
+    {
+      "source": "/program-ai-pot",
+      "destination": "/program-ai-pot.html"
+    },
+    {
+      "source": "/program-vibe-web",
+      "destination": "/program-vibe-web.html"
+    },
+    {
+      "source": "/program-web-shop",
+      "destination": "/program-web-shop.html"
+    },
+    {
+      "source": "/program-digital-brochure",
+      "destination": "/program-digital-brochure.html"
+    },
+    {
+      "source": "/program-meeting-notes",
+      "destination": "/program-meeting-notes.html"
+    },
+    {
+      "source": "/program-custom-chatbot",
+      "destination": "/program-custom-chatbot.html"
+    },
+    {
+      "source": "/program-ai-documents",
+      "destination": "/program-ai-documents.html"
+    },
+    {
+      "source": "/program-ai-poster",
+      "destination": "/program-ai-poster.html"
+    },
+    {
+      "source": "/program-ai-logo-song",
+      "destination": "/program-ai-logo-song.html"
+    },
+    {
+      "source": "/program-sns-marketing",
+      "destination": "/program-sns-marketing.html"
+    },
+    {
+      "source": "/program-vrew-video",
+      "destination": "/program-vrew-video.html"
+    },
+    {
+      "source": "/program-ebook",
+      "destination": "/program-ebook.html"
+    },
+    {
+      "source": "/program-camp-sdgs",
+      "destination": "/program-camp-sdgs.html"
+    },
+    {
+      "source": "/program-camp-arduino",
+      "destination": "/program-camp-arduino.html"
+    },
+    {
+      "source": "/program-camp-open-data",
+      "destination": "/program-camp-open-data.html"
+    },
+    {
+      "source": "/program-camp-novel-engineering",
+      "destination": "/program-camp-novel-engineering.html"
+    }
   ]
 }

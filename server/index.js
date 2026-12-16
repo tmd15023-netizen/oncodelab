@@ -10,6 +10,7 @@ import bcrypt from "bcryptjs";
 import { XMLParser } from "fast-xml-parser";
 import { connectDb, getDb, publicApplication, publicClass, publicTest, publicUser, publicNotice, publicPost, publicApplyField } from "./db.js";
 import { isSiteOrigin, readVisitStats, recordVisit } from "./visits.js";
+import { programPages } from "./program-pages.js";
 
 const isServerless = Boolean(process.env.VERCEL);
 const app = express();
@@ -26,6 +27,7 @@ if (!isServerless) {
     "index", "about", "admin", "class", "class-detail", "community",
     "contact", "diagnosis", "greeting", "history", "instructor",
     "mypage", "notice", "program", "student", "teacher",
+    ...programPages,
   ]);
   for (const directory of ["css", "js", "images", "downloads"]) {
     app.use(`/${directory}`, express.static(path.join(siteRoot, directory)));
