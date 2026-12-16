@@ -124,18 +124,16 @@ test("logged-in class pages load the visitor's applications so completed buttons
   assert.equal(vm.runInContext("hasAppliedForClass('생성AI 활용 전자책 제작', 'class-one')", context), true);
 });
 
-test("homepage uses compressed heroes, subset font, and no live list polling", () => {
+test("homepage uses subset font and no live list polling", () => {
   const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const js = fs.readFileSync(new URL("../js/main.js", import.meta.url), "utf8");
   assert.match(html, /pretendard-dynamic-subset/);
   assert.match(html, /__oncodelabHomeRequest/);
-  assert.match(html, /hero-carousel-track[\s\S]*hero1\.webp/);
-  assert.match(html, /fetchpriority="high"/);
-  assert.match(js, /hero\$\{n\}\.webp/);
+  assert.equal(html.includes("hero-carousel"), false);
   assert.match(js, /isNarrowViewport\(\)/);
   assert.match(js, /HOME_REVIEW_PAGE_SIZE_MOBILE/);
   assert.match(js, /is-fallback-open/);
-  assert.match(js, /if \(document.getElementById\("hero-carousel-track"\)\) initHeroCarousel\(\)/);
+  assert.equal(js.includes("initHeroCarousel"), false);
   assert.match(js, /finally \{[\s\S]*scheduleHomePopup\(\)/);
   assert.equal(js.includes("showPageLoading"), false);
   assert.match(js, /cache: fetchCacheMode/);

@@ -673,120 +673,8 @@ function renderCourses(type = "all") {
     .join("");
 }
 
-const HERO_CAROUSEL_COUNT = 18;
-const HERO_CAROUSEL_IMAGE_VERSION = "20261103-webp";
-const HERO_CAROUSEL_IMAGE_OVERRIDES = {};
-const HERO_CAROUSEL_INTERVAL_MS = 5000;
-let heroCarouselIndex = 0;
-let heroCarouselTimer = null;
-
 function isNarrowViewport() {
   return typeof window !== "undefined" && window.matchMedia("(max-width: 700px)").matches;
-}
-
-function heroImageSrc(index) {
-  const n = index + 1;
-  return `images/hero${n}.webp?v=${HERO_CAROUSEL_IMAGE_OVERRIDES[n] || HERO_CAROUSEL_IMAGE_VERSION}`;
-}
-
-function updateHeroCarousel() {
-  const track = document.getElementById("hero-carousel-track");
-  if (!track) return;
-  const total = HERO_CAROUSEL_COUNT;
-  const mobile = isNarrowViewport();
-  if (mobile) {
-    const slide = track.querySelector(".hero-slide");
-    const image = slide?.querySelector("img");
-    if (slide && image) {
-      slide.dataset.index = String(heroCarouselIndex);
-      image.src = heroImageSrc(heroCarouselIndex);
-      image.alt = `온코드랩 수업 사례 ${heroCarouselIndex + 1}`;
-    }
-    document.querySelectorAll("#hero-carousel-dots [data-hero-dot]").forEach((dot) => {
-      dot.classList.toggle("active", Number(dot.dataset.heroDot) === heroCarouselIndex);
-    });
-    return;
-  }
-  track.querySelectorAll(".hero-slide").forEach((slide) => {
-    const idx = Number(slide.dataset.index);
-    let diff = idx - heroCarouselIndex;
-    if (diff > total / 2) diff -= total;
-    if (diff < -total / 2) diff += total;
-    const abs = Math.abs(diff);
-    const image = slide.querySelector("img[data-src]");
-    if (image && abs <= 1) {
-      image.src = image.dataset.src;
-      image.removeAttribute("data-src");
-    }
-    slide.classList.toggle("is-center", abs === 0);
-    slide.classList.toggle("is-side", abs === 1);
-    let transform;
-    let opacity;
-    let zIndex;
-    if (abs === 0) {
-      transform = "translate(-50%,-50%) translateX(0) translateZ(0) rotateY(0deg) scale(1)";
-      opacity = 1;
-      zIndex = 10;
-    } else if (abs === 1) {
-      transform = `translate(-50%,-50%) translateX(${diff * 390}px) translateZ(-120px) rotateY(${diff * -32}deg) scale(.78)`;
-      opacity = 0.75;
-      zIndex = 5;
-    } else {
-      transform = `translate(-50%,-50%) translateX(${diff * 390}px) translateZ(-300px) rotateY(${diff * -32}deg) scale(.6)`;
-      opacity = 0;
-      zIndex = 0;
-    }
-    slide.style.transform = transform;
-    slide.style.opacity = opacity;
-    slide.style.zIndex = zIndex;
-    slide.style.pointerEvents = abs > 1 ? "none" : "auto";
-  });
-  document.querySelectorAll("#hero-carousel-dots [data-hero-dot]").forEach((dot) => {
-    dot.classList.toggle("active", Number(dot.dataset.heroDot) === heroCarouselIndex);
-  });
-}
-
-function goToHeroSlide(index) {
-  const total = HERO_CAROUSEL_COUNT;
-  heroCarouselIndex = ((index % total) + total) % total;
-  updateHeroCarousel();
-  restartHeroCarouselAutoplay();
-}
-
-function restartHeroCarouselAutoplay() {
-  if (heroCarouselTimer) clearInterval(heroCarouselTimer);
-  heroCarouselTimer = setInterval(() => {
-    heroCarouselIndex = (heroCarouselIndex + 1) % HERO_CAROUSEL_COUNT;
-    updateHeroCarousel();
-  }, HERO_CAROUSEL_INTERVAL_MS);
-}
-
-function initHeroCarousel() {
-  const track = document.getElementById("hero-carousel-track");
-  const dots = document.getElementById("hero-carousel-dots");
-  if (!track || !dots || track.dataset.ready === "1") return;
-  track.innerHTML = isNarrowViewport()
-    ? `<div class="hero-slide is-center" data-index="0"><img src="${heroImageSrc(0)}" alt="온코드랩 수업 사례 1" width="720" height="405" fetchpriority="high" decoding="async" /></div>`
-    : Array.from(
-      { length: HERO_CAROUSEL_COUNT },
-      (_, i) => `<div class="hero-slide" data-index="${i}"><img ${i === 0 ? "src" : "data-src"}="${heroImageSrc(i)}" alt="온코드랩 수업 사례 ${i + 1}" width="720" height="405" ${i === 0 ? 'fetchpriority="high"' : ""} loading="${i === 0 ? "eager" : "lazy"}" decoding="async" /></div>`,
-    ).join("");
-  const dotButtons = Array.from({ length: HERO_CAROUSEL_COUNT }, (_, i) => `<button type="button" data-hero-dot="${i}" aria-label="${i + 1}번째 이미지로 이동"></button>`).join("");
-  dots.innerHTML = `
-    <button type="button" class="hero-carousel-arrow" data-hero-prev aria-label="이전 이미지">‹</button>
-    ${dotButtons}
-    <button type="button" class="hero-carousel-arrow" data-hero-next aria-label="다음 이미지">›</button>`;
-  track.querySelectorAll(".hero-slide").forEach((slide) => {
-    slide.addEventListener("click", () => goToHeroSlide(Number(slide.dataset.index)));
-  });
-  dots.querySelectorAll("[data-hero-dot]").forEach((dot) => {
-    dot.addEventListener("click", () => goToHeroSlide(Number(dot.dataset.heroDot)));
-  });
-  dots.querySelector("[data-hero-prev]").addEventListener("click", () => goToHeroSlide(heroCarouselIndex - 1));
-  dots.querySelector("[data-hero-next]").addEventListener("click", () => goToHeroSlide(heroCarouselIndex + 1));
-  track.dataset.ready = "1";
-  updateHeroCarousel();
-  restartHeroCarouselAutoplay();
 }
 
 function renderClassPage() {
@@ -3484,7 +3372,6 @@ function setupLivePolling() {
 const homePageEl = typeof document !== "undefined" ? document.getElementById("home-class-preview") : null;
 const classListEl = typeof document !== "undefined" ? document.getElementById("class-list") : null;
 const classDetailEl = typeof document !== "undefined" ? document.getElementById("class-detail") : null;
-if (document.getElementById("hero-carousel-track")) initHeroCarousel();
 if (homePageEl && hydrateHomeCache()) paintHomeAboveFold();
 if ((classListEl || classDetailEl) && hydrateHomeCache()) {
   renderClassPage();
@@ -3606,7 +3493,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         renderHomeReviews();
       });
     });
-    initHeroCarousel();
     if (publicDataBoot) await publicDataBoot;
     else await loadSiteData();
     renderClassPage();
