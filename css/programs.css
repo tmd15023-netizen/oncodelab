@@ -21,7 +21,7 @@
 .edu-filters button { border:1px solid var(--edu-line); border-radius:30px; background:#fff; color:#66768c; padding:9px 15px; font:inherit; font-size:12px; cursor:pointer; min-height:40px; }
 .edu-filters button[aria-pressed="true"] { background:#16324f; color:#fff; border-color:#16324f; }
 .edu-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px; align-items:stretch; }
-.edu-card { min-width:0; display:flex; flex-direction:column; color:#16324f; border:1px solid #e3e7ef; background:#fff; border-radius:17px; overflow:hidden; transition:transform .2s,box-shadow .2s; }
+.edu-card { min-width:0; display:flex; flex-direction:column; color:#16324f; border:1px solid #e3e7ef; background:#fff; border-radius:0; overflow:hidden; transition:transform .2s,box-shadow .2s; }
 .edu-card:hover { transform:translateY(-4px); box-shadow:0 10px 30px #16324f12; }
 .edu-card-image { aspect-ratio:16/10; background:#f5f6fc; overflow:hidden; display:flex; align-items:center; }
 .edu-card-image img { width:100%; height:100%; max-width:100%; display:block; object-fit:contain; }
@@ -140,7 +140,7 @@
   .edu-filters { gap:6px; margin-bottom:18px; }
   .edu-filters button { font-size:11px; padding:7px 11px; min-height:40px; }
   .edu-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
-  .edu-card { border-radius:12px; }
+  .edu-card { border-radius:0; }
   .edu-card-image { aspect-ratio:16/10; }
   .edu-card-image[data-kind="source-illustration"] { padding:8px; }
   .edu-card-copy { padding:12px 11px 0; }
