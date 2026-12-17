@@ -187,8 +187,6 @@ function writeHomeCache(data) {
 function preloadHomeMedia(data) {
   if (typeof document === "undefined" || !document.head) return;
   const urls = [];
-  if (data?.popup?.enabled && data.popup.imageUrl) urls.push(data.popup.imageUrl);
-  if (data?.popup?.image2Url && data.popup.secondEnabled !== false) urls.push(data.popup.image2Url);
   for (const item of (data?.classes || []).slice(0, 4)) {
     if (item.posterUrl) urls.push(item.posterUrl);
   }
@@ -236,7 +234,7 @@ async function loadHomeSiteData() {
       console.warn(error.message);
     }
   }
-  return api("/api/site-data?view=home&r=20261217-poster960");
+  return api("/api/site-data?view=home&r=20261217-popup");
 }
 
 function requestTimeout(ms) {
@@ -635,7 +633,7 @@ function setupHeaderSearch() {
     if (!wrap.contains(event.target)) setOpen(false);
   });
   if (!classCache.length && !testCache.length && !noticeCache.length) {
-    api("/api/site-data?view=home&r=20261217-poster960").then((data) => {
+    api("/api/site-data?view=home&r=20261217-popup").then((data) => {
       applyHomeData(data);
       if (!field.hidden) renderHeaderSearchResults();
     }).catch(() => {});

@@ -465,13 +465,14 @@ const popupImageCache = new Map();
 app.get("/api/popup/image", async (req, res) => {
   const slot = req.query.slot === "2" ? "2" : "1";
   const field = slot === "2" ? "image2DataUrl" : "imageDataUrl";
-  let payload = popupImageCache.get(slot);
+  const cacheKey = `${slot}:${req.query.v || "1"}`;
+  let payload = popupImageCache.get(cacheKey);
   if (!payload) {
     const item = await col("popupSettings").findOne({ _id: "homepage" }, { projection: { [field]: 1 } });
     const match = /^data:(image\/(?:png|jpeg|webp|gif));base64,([a-z0-9+/=]+)$/i.exec(item?.[field] || "");
     if (!match) return res.status(404).end();
     payload = { type: match[1], buffer: Buffer.from(match[2], "base64") };
-    popupImageCache.set(slot, payload);
+    popupImageCache.set(cacheKey, payload);
   }
   res.set({ "Content-Type": payload.type, "Cache-Control": "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400", "X-Content-Type-Options": "nosniff" });
   res.send(payload.buffer);

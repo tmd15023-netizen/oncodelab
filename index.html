@@ -31,28 +31,10 @@
   <script>
     (function () {
       var host = location.hostname === "oncodelab.co.kr" ? "https://www.oncodelab.co.kr" : "";
-      window.__oncodelabHomeRequest = fetch(host + "/api/site-data?view=home&r=20261217-poster960").then(function (res) {
+      window.__oncodelabHomeRequest = fetch(host + "/api/site-data?view=home&r=20261217-popup").then(function (res) {
         if (!res.ok) throw new Error("home");
         return res.json();
       });
-      try {
-        var raw = localStorage.getItem("oncodelab-home-data") || sessionStorage.getItem("oncodelab-home-data");
-        var data = raw ? JSON.parse(raw).data : null;
-        if (!data) return;
-        var urls = [];
-        if (data.popup && data.popup.enabled && data.popup.imageUrl) urls.push(data.popup.imageUrl);
-        if (data.popup && data.popup.image2Url && data.popup.secondEnabled !== false) urls.push(data.popup.image2Url);
-        (data.classes || []).slice(0, 4).forEach(function (item) {
-          if (item.posterUrl) urls.push(item.posterUrl);
-        });
-        urls.forEach(function (url) {
-          var link = document.createElement("link");
-          link.rel = "preload";
-          link.as = "image";
-          link.href = /^https?:/i.test(url) ? url : host + url;
-          document.head.appendChild(link);
-        });
-      } catch (e) {}
     })();
   </script>
 <link rel="stylesheet" href="css/programs.css?v=20261217-rect">
@@ -325,7 +307,7 @@
     </div>
     <div class="copy">© 2026 Oncodelab. All rights reserved.</div>
   </footer>
-  <script src="js/main.js?v=20261217-poster"></script>
+  <script src="js/main.js?v=20261217-popup"></script>
 <!-- program-scripts:start -->
 <script src="js/program-data.js?v=20261216" defer></script>
 <script src="js/program-rotation.js?v=20261216" defer></script>
