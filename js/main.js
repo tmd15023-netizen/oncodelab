@@ -513,9 +513,9 @@ function setupCounselButton() {
 const HEADER_SEARCH_PAGES = [
   { kind: "페이지", title: "온코드랩의 철학", href: "greeting", text: "교육 철학" },
   { kind: "페이지", title: "소개", href: "about", text: "대표 강사 박주라 백승희" },
-  { kind: "페이지", title: "교육 프로그램", href: "program", text: "에듀테크 피지컬 AI 생성형 AI 커리큘럼" },
+  { kind: "페이지", title: "위탁교육", href: "program", text: "교육 프로그램 에듀테크 피지컬 AI 생성형 AI 커리큘럼" },
   { kind: "페이지", title: "Class", href: "class", text: "수업 강좌 수강" },
-  { kind: "페이지", title: "TEST", href: "diagnosis", text: "진단 평가 테스트" },
+  { kind: "페이지", title: "VOD", href: "https://oncodelab-vod.vercel.app/", text: "영상 강의" },
   { kind: "페이지", title: "공지사항", href: "notice", text: "알림 안내" },
   { kind: "페이지", title: "커뮤니티", href: "community", text: "후기 질문" },
   { kind: "페이지", title: "강사신청", href: "instructor", text: "강사 지원" },
