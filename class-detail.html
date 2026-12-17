@@ -12,7 +12,7 @@
   <script>
     (function () {
       var host = location.hostname === "oncodelab.co.kr" ? "https://www.oncodelab.co.kr" : "";
-      window.__oncodelabHomeRequest = fetch(host + "/api/site-data?view=home&r=20261112-posters").then(function (res) {
+      window.__oncodelabHomeRequest = fetch(host + "/api/site-data?view=home&r=20261217-poster960").then(function (res) {
         if (!res.ok) throw new Error("home");
         return res.json();
       });
@@ -44,6 +44,6 @@
     </div>
     <div class="copy">© 2026 Oncodelab. All rights reserved.</div>
   </footer>
-  <script src="js/main.js?v=20261217-nav"></script>
+  <script src="js/main.js?v=20261217-poster"></script>
 </body>
 </html>

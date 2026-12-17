@@ -236,7 +236,7 @@ async function loadHomeSiteData() {
       console.warn(error.message);
     }
   }
-  return api("/api/site-data?view=home&r=20261112-posters");
+  return api("/api/site-data?view=home&r=20261217-poster960");
 }
 
 function requestTimeout(ms) {
@@ -635,7 +635,7 @@ function setupHeaderSearch() {
     if (!wrap.contains(event.target)) setOpen(false);
   });
   if (!classCache.length && !testCache.length && !noticeCache.length) {
-    api("/api/site-data?view=home&r=20261112-posters").then((data) => {
+    api("/api/site-data?view=home&r=20261217-poster960").then((data) => {
       applyHomeData(data);
       if (!field.hidden) renderHeaderSearchResults();
     }).catch(() => {});
