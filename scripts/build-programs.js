@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const cardsOnly = process.argv.includes("--cards-only");
 const read = (name) => fs.readFileSync(path.join(root, name), "utf8");
 const write = (name, value) => fs.writeFileSync(path.join(root, name), value, "utf8");
 const programs = JSON.parse(read("scripts/programs.json"));
@@ -20,17 +21,22 @@ for (const item of programs) {
   if (!/^[a-z0-9-]+$/.test(item.id) || !groups[item.group]) throw new Error(`Invalid program: ${item.id}`);
   if (item.goals.length !== 3 || !item.contents.length || !item.sessions.length) throw new Error(`Incomplete program: ${item.id}`);
   if (!sources.has(item.id)) throw new Error(`No source asset for ${item.id}`);
-  const binary = fs.readFileSync(path.join(root, `images/programs/${item.id}.webp`));
-  item.imageVersion = crypto.createHash("sha256").update(binary).digest("hex").slice(0, 10);
+  if (!cardsOnly) {
+    const binary = fs.readFileSync(path.join(root, `images/programs/${item.id}.webp`));
+    item.imageVersion = crypto.createHash("sha256").update(binary).digest("hex").slice(0, 10);
+  }
   item.imageKind = sources.get(item.id).kind;
+  if (!item.cardSummary) throw new Error(`Missing card summary: ${item.id}`);
+  const sticker = fs.readFileSync(path.join(root, `images/program-icons/${item.id}.webp`));
+  item.cardIconVersion = crypto.createHash("sha256").update(sticker).digest("hex").slice(0, 10);
 }
 if (new Set(programs.map((item) => item.id)).size !== programs.length) throw new Error("Duplicate program IDs");
 
-const site = { preview:false, catalog:"program", home:"/", image:(p) => `images/programs/${p.id}.webp?v=${p.imageVersion}`, detail:(p) => `program-${p.id}`, header:sharedHeader, footer:sharedFooter };
+const site = { preview:false, catalog:"program", home:"/", image:(p) => `images/programs/${p.id}.webp?v=${p.imageVersion}`, cardImage:(p) => `images/program-icons/${p.id}.webp?v=${p.cardIconVersion}`, detail:(p) => `program-${p.id}`, header:sharedHeader, footer:sharedFooter };
 function card(p, profile, index = 0) {
   return `<a class="edu-card" data-program-id="${p.id}" data-group="${p.group}" href="${profile.detail(p)}" aria-label="${escape(p.title)} 교육 자세히 보기">
-  <div class="edu-card-image" data-kind="${p.imageKind}"><img src="${profile.image(p)}" alt="${escape(p.shortTitle)}" width="1672" height="941" loading="${index < 4 ? "eager" : "lazy"}" decoding="async"></div>
-  <div class="edu-card-copy"><p class="edu-card-category">${shortGroups[p.group]}</p><h3>${escape(p.shortTitle)}</h3><p class="edu-card-description">${escape(p.summary)}</p><p class="edu-card-meta">${p.sessions.length}차시 구성 예시 · ${p.group === "camp" ? "집중 캠프" : "프로젝트 수업"}</p><div class="edu-card-bottom">교육 자세히 보기 <span aria-hidden="true">↗</span></div></div>
+  <div class="edu-card-image" data-kind="sticker" aria-hidden="true"><img src="${profile.cardImage(p)}" alt="" width="160" height="160" loading="${index < 4 ? "eager" : "lazy"}" decoding="async"></div>
+  <div class="edu-card-copy"><p class="edu-card-category">${shortGroups[p.group]}</p><h3>${escape(p.shortTitle)}</h3><p class="edu-card-description">${escape(p.cardSummary)}</p><p class="edu-card-meta">${p.sessions.length}차시 구성 예시 · ${p.group === "camp" ? "집중 캠프" : "프로젝트 수업"}</p><div class="edu-card-bottom">교육 자세히 보기 <span aria-hidden="true">↗</span></div></div>
 </a>`;
 }
 function scripts(profile, withCatalog) {
@@ -38,7 +44,7 @@ function scripts(profile, withCatalog) {
   return `${withCatalog ? `<script src="${prefix}program-data.js?v=20261216" defer></script>\n<script src="${prefix}program-rotation.js?v=20261216" defer></script>\n<script src="${prefix}program-catalog.js?v=20261216" defer></script>` : ""}${profile.preview ? "" : '\n<script src="js/main.js?v=20261216-nocarousel"></script>'}`;
 }
 function page(title, description, body, profile, { pathname="program", withCatalog=false, bodyClass="" } = {}) {
-  const styles = profile.preview ? '<link rel="stylesheet" href="styles.css">\n<link rel="stylesheet" href="programs.css">' : '<link rel="stylesheet" href="css/style.css?v=20261216-nocarousel">\n<link rel="stylesheet" href="css/programs.css?v=20261217-rect">';
+  const styles = profile.preview ? '<link rel="stylesheet" href="styles.css">\n<link rel="stylesheet" href="programs.css">' : '<link rel="stylesheet" href="css/style.css?v=20261216-nocarousel">\n<link rel="stylesheet" href="css/programs.css?v=20261218-stickers">';
   return `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} | 온코드랩</title><meta name="description" content="${escape(description)}">
@@ -84,17 +90,24 @@ ${programs.map((p,i) => `<template data-program-template="${p.id}">${card(p,prof
 }
 
 write("program.html", catalog(site));
-for (const p of programs) write(`program-${p.id}.html`, detail(p, site));
-write("server/program-pages.js", `// Generated by scripts/build-programs.js.\nexport const programPages = ${JSON.stringify(programs.map((p) => `program-${p.id}`),null,2)};\n`);
+if (!cardsOnly) {
+  for (const p of programs) write(`program-${p.id}.html`, detail(p, site));
+  write("server/program-pages.js", `// Generated by scripts/build-programs.js.\nexport const programPages = ${JSON.stringify(programs.map((p) => `program-${p.id}`),null,2)};\n`);
+}
 const cardData = programs.map(({id,group,title,shortTitle,tools}) => ({id,group,title,shortTitle,tools,href:`program-${id}`}));
 write("js/program-data.js", `// Generated by scripts/build-programs.js.\nwindow.ONCODELAB_PROGRAMS = ${JSON.stringify(cardData)};\n`);
 let home = read("index.html");
 const feature = featured(site);
 home = home.includes("<!-- education-programs:start -->") ? home.replace(/<!-- education-programs:start -->[\s\S]*?<!-- education-programs:end -->/, feature) : home.replace('<main class="home-main">', '<main class="home-main">\n'+feature);
-if (!home.includes('href="css/programs.css')) home = home.replace('</head>', '<link rel="stylesheet" href="css/programs.css?v=20261217-rect">\n</head>');
+home = home.replace(/href="css\/programs\.css\?v=[^"]+"/, 'href="css/programs.css?v=20261218-stickers"');
+if (!home.includes('href="css/programs.css')) home = home.replace('</head>', '<link rel="stylesheet" href="css/programs.css?v=20261218-stickers">\n</head>');
 home = home.replace(/<!-- program-scripts:start -->[\s\S]*?<!-- program-scripts:end -->\n?/, "");
 home = home.replace('</body>', `<!-- program-scripts:start -->\n${scripts({...site,preview:true},true).replaceAll('src="program-', 'src="js/program-')}\n<!-- program-scripts:end -->\n</body>`);
 write("index.html", home);
+if (cardsOnly) {
+  console.log(`Built ${programs.length} lightweight cards and home templates.`);
+  process.exit(0);
+}
 
 const config = JSON.parse(read("vercel.json"));
 config.redirects = config.redirects.filter((item) => !item.source.startsWith("/program-"));
@@ -117,7 +130,7 @@ if (fs.existsSync(path.join(previewRoot, "index.html"))) {
   const footer = previous.match(/<footer class="site-footer">[\s\S]*?<\/footer>/)?.[0];
   if (!header || !footer) throw new Error("Preview header/footer missing");
   header = header.replace('href="https://www.oncodelab.co.kr/"', 'href="main.html"').replace('src="https://www.oncodelab.co.kr/images/logo-wordmark.png"','src="assets/logo-wordmark.png"');
-  const profile = {preview:true,catalog:"index.html",home:"main.html",image:(p)=>`assets/${p.id}.webp?v=${p.imageVersion}`,detail:(p)=>`${p.id}.html`,header,footer};
+  const profile = {preview:true,catalog:"index.html",home:"main.html",image:(p)=>`assets/${p.id}.webp?v=${p.imageVersion}`,cardImage:(p)=>`assets/icons/${p.id}.webp?v=${p.cardIconVersion}`,detail:(p)=>`${p.id}.html`,header,footer};
   const previewWrite = (name, value) => fs.writeFileSync(path.join(previewRoot,name),value,"utf8");
   previewWrite("index.html",catalog(profile));
   for (const p of programs) previewWrite(`${p.id}.html`,detail(p,profile));
@@ -128,6 +141,11 @@ if (fs.existsSync(path.join(previewRoot, "index.html"))) {
   fs.copyFileSync(path.join(root,"css/programs.css"),path.join(previewRoot,"programs.css"));
   fs.mkdirSync(path.join(previewRoot,"assets"),{recursive:true});
   fs.copyFileSync(path.join(root,"images/logo-wordmark.png"),path.join(previewRoot,"assets/logo-wordmark.png"));
-  for (const p of programs) fs.copyFileSync(path.join(root,`images/programs/${p.id}.webp`),path.join(previewRoot,`assets/${p.id}.webp`));
+  fs.mkdirSync(path.join(previewRoot,"assets/icons"),{recursive:true});
+  for (const p of programs) {
+    fs.copyFileSync(path.join(root,`images/programs/${p.id}.webp`),path.join(previewRoot,`assets/${p.id}.webp`));
+    fs.copyFileSync(path.join(root,`images/program-icons/${p.id}.webp`),path.join(previewRoot,`assets/icons/${p.id}.webp`));
+  }
 }
 console.log(`Built ${programs.length} detail pages, full catalog, and 4-card homepage module.`);
+
