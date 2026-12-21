@@ -58,18 +58,18 @@ ${scripts(profile, withCatalog)}
 }
 function catalog(profile) {
   const body = `<main class="edu-surface edu-shell edu-catalog">
-<div class="edu-intro"><p class="edu-kicker">ONCODELAB PROGRAM</p><h1>생각을 경험으로, 경험을 나의 힘으로.</h1><p>직접 만들고 완성하는 온코드랩의 교육 프로그램을 만나보세요.</p></div>
-<section class="edu-panel" aria-labelledby="program-list-title"><div class="edu-heading"><div><h2 id="program-list-title">교육 프로그램</h2><p>교육목표부터 차시별 활동까지, 관심 있는 교육을 자세히 살펴보세요.</p></div><span class="edu-count">총 <span data-program-count>${programs.length}</span>개 과정</span></div>
+<div class="edu-intro"><p class="edu-kicker">ONCODELAB PROGRAM</p><h1>생각을 경험으로, 경험을 나의 힘으로.</h1><p>직접 만들고 완성하는 온코드랩의 위탁교육 프로그램을 만나보세요.</p></div>
+<section class="edu-panel" aria-labelledby="program-list-title"><div class="edu-heading"><div><h2 id="program-list-title">위탁교육 프로그램</h2><p>교육목표부터 차시별 활동까지, 관심 있는 교육을 자세히 살펴보세요.</p></div><span class="edu-count">총 <span data-program-count>${programs.length}</span>개 과정</span></div>
 <div class="edu-filters" role="group" aria-label="교육 분야"><button type="button" data-program-filter="all" aria-pressed="true">전체 ${programs.length}</button>${Object.keys(groups).map((group) => `<button type="button" data-program-filter="${group}" aria-pressed="false">${shortGroups[group]} ${programs.filter((p) => p.group === group).length}</button>`).join("")}</div>
 <div class="edu-grid" data-program-grid>${programs.map((p, i) => card(p, profile, i)).join("\n")}</div><p class="edu-sr-only" role="status" aria-live="polite" data-program-status></p></section>
 <p class="edu-catalog-note">모든 교육은 기관의 일정과 학습자 수준에 맞춰 맞춤형으로 운영합니다.</p></main>`;
-  return page("교육 프로그램", "에듀테크·피지컬 AI 10개, 생성형 AI 13개, 프로젝트 캠프 4개의 교육목표·교육내용·차시별 진행 예시를 살펴보세요.", body, profile, {withCatalog:true,bodyClass:"program-catalog-page"});
+  return page("위탁교육 프로그램", "에듀테크·피지컬 AI 10개, 생성형 AI 13개, 프로젝트 캠프 4개의 교육목표·교육내용·차시별 진행 예시를 살펴보세요.", body, profile, {withCatalog:true,bodyClass:"program-catalog-page"});
 }
 function detail(p, profile) {
   const audience = p.group === "camp" ? "초등 고학년~대학생" : p.group === "edtech" ? "학생 · 교원·강사 · 학부모" : "학생 · 교원·강사 · 성인·재직자";
   const intro = p.group === "camp" ? "팀의 탐구와 제작 과정을 쌓아, 문제 해결 프로젝트로 완성합니다." : "매 차시 작은 결과물을 쌓아, 나만의 프로젝트로 완성합니다.";
   const body = `<main class="edu-surface edu-shell edu-detail" data-group="${p.group}" data-program-detail="${p.id}">
-<nav class="edu-breadcrumb" aria-label="현재 위치"><a href="${profile.catalog}">교육 프로그램</a><span aria-hidden="true">›</span><span>${groups[p.group]}</span></nav>
+<nav class="edu-breadcrumb" aria-label="현재 위치"><a href="${profile.catalog}">위탁교육 프로그램</a><span aria-hidden="true">›</span><span>${groups[p.group]}</span></nav>
 <article><section class="edu-hero" aria-labelledby="program-title"><div class="edu-hero-copy"><p class="edu-hero-category"><span aria-hidden="true">✦</span>${groups[p.group]}</p><h1 id="program-title">${escape(p.headline[0])}<br><span>${escape(p.headline[1])}</span></h1><h2 class="edu-program-title">${escape(p.title)}</h2><p class="edu-hero-description">${escape(p.summary)}</p><div class="edu-tags">${p.tools.map((tool) => `<span>${escape(tool)}</span>`).join("")}</div></div><div class="edu-hero-art" data-kind="${p.imageKind}"><img src="${profile.image(p)}" alt="${escape(p.shortTitle)} 교육 이미지" width="1672" height="941" decoding="async"></div></section>
 <dl class="edu-facts"><div><dt>교육 대상</dt><dd>${audience}</dd></div><div><dt>진행 방식</dt><dd>${p.group === "camp" ? "팀별 집중 프로젝트 캠프" : "실습 중심 프로젝트 수업"}</dd></div><div><dt>차시 구성</dt><dd>${p.sessions.length}차시 예시 <span>· 협의 조정</span></dd></div><div><dt>완성 결과물</dt><dd>${escape(p.result)}</dd></div></dl>
 <div class="edu-section-pair"><section aria-labelledby="goals-title"><div class="edu-subheading"><span>01</span><h2 id="goals-title">교육목표</h2></div><p class="edu-goal-lead">${escape(p.goalLead)}</p><ol class="edu-goals">${p.goals.map((goal) => `<li><span class="edu-check" aria-hidden="true">✓</span><p>${escape(goal)}</p></li>`).join("")}</ol></section>
@@ -77,12 +77,12 @@ function detail(p, profile) {
 <section class="edu-sessions" aria-labelledby="sessions-title"><div class="edu-session-heading"><div class="edu-subheading"><span>03</span><h2 id="sessions-title">차시별 진행 예시</h2></div><span class="edu-example-tag">${p.sessions.length}차시 ${p.group === "camp" ? "캠프형" : "프로젝트형"}</span></div><p class="edu-session-intro">${intro}</p>
 <table class="edu-session-table"><caption class="edu-sr-only">${escape(p.title)} ${p.sessions.length}차시 진행 예시</caption><thead><tr><th scope="col">차시</th><th scope="col">주제</th><th scope="col">주요 활동 예시</th><th scope="col">차시별 결과물</th></tr></thead><tbody>${p.sessions.map(([topic, activity, output], i) => `<tr><th scope="row"><span class="edu-session-no">${pad(i+1)}</span><span class="edu-sr-only">차시</span></th><td><strong>${escape(topic)}</strong></td><td>${escape(activity)}</td><td><span class="edu-output">${escape(output)}</span></td></tr>`).join("\n")}</tbody></table><p class="edu-curriculum-note">위 차시는 교육계획안을 바탕으로 재구성한 진행 예시입니다. 교육 대상·수준·기관 일정과 보유 도구에 따라 차시와 활동을 조정합니다.</p></section>
 <section class="edu-closing"><div><h2>우리 기관에 맞는 수업을 함께 설계해 보세요.</h2><p>대상과 교육 목적을 알려주시면, 적합한 커리큘럼을 제안합니다.</p></div><a class="edu-closing-link" href="${profile.preview ? "https://www.oncodelab.co.kr/contact" : "contact"}">교육 문의하기 <span aria-hidden="true">↗</span></a></section></article>
-<div class="edu-bottom"><a href="${profile.catalog}">← 교육 프로그램 목록</a><p>자료 기준: 온코드랩 교육계획안 · ${p.code} (${p.page}쪽)</p></div></main>`;
+<div class="edu-bottom"><a href="${profile.catalog}">← 위탁교육 프로그램 목록</a><p>자료 기준: 온코드랩 교육계획안 · ${p.code} (${p.page}쪽)</p></div></main>`;
   return page(p.title, p.summary, body, profile, {pathname:`program-${p.id}`,bodyClass:"program-detail-page"});
 }
 function featured(profile) {
   return `<!-- education-programs:start -->
-<section class="home-panel home-programs-section edu-surface${profile.preview ? " edu-panel" : ""}" aria-labelledby="home-programs-title"><div class="edu-heading"><div><p class="edu-kicker">ONCODELAB PROGRAM</p><h2 id="home-programs-title">교육 프로그램</h2><p>만들고 경험하며 성장하는 AI·코딩 교육을 만나보세요.</p></div><a class="edu-all-link" data-program-all-link href="${profile.catalog}">전체 보기 →</a></div>
+<section class="home-panel home-programs-section edu-surface${profile.preview ? " edu-panel" : ""}" aria-labelledby="home-programs-title"><div class="edu-heading"><div><p class="edu-kicker">ONCODELAB PROGRAM</p><h2 id="home-programs-title">위탁교육 프로그램</h2><p>만들고 경험하며 성장하는 AI·코딩 교육을 만나보세요.</p></div><a class="edu-all-link" data-program-all-link href="${profile.catalog}">전체 보기 →</a></div>
 <div class="edu-grid" data-program-grid data-program-limit="4">${programs.slice(0,4).map((p,i) => card(p,profile,i)).join("\n")}</div>
 ${programs.map((p,i) => `<template data-program-template="${p.id}">${card(p,profile,i)}</template>`).join("\n")}
 <p class="edu-sr-only" role="status" aria-live="polite" data-program-status></p></section>

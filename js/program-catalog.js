@@ -51,7 +51,7 @@
       if (restored) restored.focus({ preventScroll: true });
       else document.querySelector("[data-program-all-link]")?.focus({ preventScroll: true });
     }
-    if (status) status.textContent = "교육 프로그램 표시 순서를 갱신했습니다.";
+    if (status) status.textContent = "위탁교육 프로그램 표시 순서를 갱신했습니다.";
   }
 
   function schedule() {
