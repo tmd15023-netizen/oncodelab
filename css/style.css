@@ -1586,7 +1586,9 @@ h3 { font-size: 22px; }
 .home-page .home-section-heading h2 { font-size: clamp(22px, 2.5vw, 29px); }
 .home-page .home-section-heading > a { flex: none; color: var(--green); font-weight: 800; }
 .home-page .home-preview-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.home-page .home-preview-card { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; transition: transform .2s, box-shadow .2s; }
+.home-page .home-preview-card { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 0; transition: transform .2s, box-shadow .2s; }
+.home-page .card,
+.home-page .pillar { border-radius: 0; }
 .home-page .home-preview-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
 .home-page .home-preview-badges { position: absolute; z-index: 1; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 5px; }
 .home-page .home-preview-status { display: inline-flex; align-items: center; min-height: 28px; padding: 5px 12px; border: 2px solid #fff; border-radius: 999px; color: #fff; background: #596575; font-size: 13px; font-weight: 900; line-height: 1; box-shadow: 0 2px 8px rgba(15, 36, 59, .22); }
