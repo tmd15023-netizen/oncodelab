@@ -18,10 +18,16 @@
   const closedToday = localStorage.getItem(key) === today;
   setOpen(!closedToday && !narrow.matches);
 
-  close.addEventListener("click", function () {
+  function collapse() {
     localStorage.setItem(key, today);
     setOpen(false);
     toggle.focus();
+  }
+
+  card.addEventListener("click", collapse);
+  close.addEventListener("click", function (event) {
+    event.stopPropagation();
+    collapse();
   });
   toggle.addEventListener("click", function () {
     localStorage.removeItem(key);
