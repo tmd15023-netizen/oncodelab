@@ -4,6 +4,7 @@
   const card = document.getElementById("books-float-card");
   const toggle = root.querySelector(".books-float-toggle");
   const close = root.querySelector(".books-float-close");
+  const topButton = root.querySelector(".books-float-top");
   const key = "oncodebooks-float-closed";
   const now = new Date();
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
@@ -33,5 +34,8 @@
     localStorage.removeItem(key);
     setOpen(true);
     close.focus();
+  });
+  topButton.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
 })();
