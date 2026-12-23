@@ -34,7 +34,10 @@ if (new Set(programs.map((item) => item.id)).size !== programs.length) throw new
 
 const site = { preview:false, catalog:"program", home:"/", image:(p) => `images/programs/${p.id}.webp?v=${p.imageVersion}`, cardImage:(p) => `images/program-icons/${p.id}.webp?v=${p.cardIconVersion}`, detail:(p) => `program-${p.id}`, header:sharedHeader, footer:sharedFooter };
 function card(p, profile, index = 0) {
-  return `<a class="edu-card" data-program-id="${p.id}" data-group="${p.group}" href="${profile.detail(p)}" aria-label="${escape(p.title)} 교육 자세히 보기">
+  const sticker = profile.catalog === "program"
+    ? `\n  <div class="edu-card-image" data-kind="sticker" aria-hidden="true"><img src="${profile.cardImage(p)}" alt="" width="160" height="160" loading="${index < 4 ? "eager" : "lazy"}" decoding="async"></div>`
+    : "";
+  return `<a class="edu-card" data-program-id="${p.id}" data-group="${p.group}" href="${profile.detail(p)}" aria-label="${escape(p.title)} 교육 자세히 보기">${sticker}
   <div class="edu-card-copy"><p class="edu-card-category">${shortGroups[p.group]}</p><h3>${escape(p.shortTitle)}</h3><p class="edu-card-description">${escape(p.cardSummary)}</p><p class="edu-card-meta">${p.sessions.length}차시 구성 예시 · ${p.group === "camp" ? "집중 캠프" : "프로젝트 수업"}</p><div class="edu-card-bottom">교육 자세히 보기 <span aria-hidden="true">↗</span></div></div>
 </a>`;
 }
@@ -43,7 +46,7 @@ function scripts(profile, withCatalog) {
   return `${withCatalog ? `<script src="${prefix}program-data.js?v=20261216" defer></script>\n<script src="${prefix}program-rotation.js?v=20261216" defer></script>\n<script src="${prefix}program-catalog.js?v=20261216" defer></script>` : ""}${profile.preview ? "" : '\n<script src="js/main.js?v=20261216-nocarousel"></script>'}`;
 }
 function page(title, description, body, profile, { pathname="program", withCatalog=false, bodyClass="" } = {}) {
-  const styles = profile.preview ? '<link rel="stylesheet" href="styles.css">\n<link rel="stylesheet" href="programs.css">' : '<link rel="stylesheet" href="css/style.css?v=20261216-nocarousel">\n<link rel="stylesheet" href="css/programs.css?v=20261221-text">';
+  const styles = profile.preview ? '<link rel="stylesheet" href="styles.css">\n<link rel="stylesheet" href="programs.css">' : '<link rel="stylesheet" href="css/style.css?v=20261216-nocarousel">\n<link rel="stylesheet" href="css/programs.css?v=20261223-icons">';
   return `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(title)} | 온코드랩</title><meta name="description" content="${escape(description)}">

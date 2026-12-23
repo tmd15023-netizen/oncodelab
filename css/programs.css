@@ -222,5 +222,40 @@
 @media(prefers-reduced-motion:reduce) { .edu-card { transition:none; } }
 @media print { .edu-detail .edu-hero { min-height:280px; } .edu-detail .edu-hero h1 { font-size:28px; } .edu-detail .edu-hero-copy { padding:24px; } .edu-detail .edu-closing,.edu-detail .edu-bottom,.edu-breadcrumb { display:none; } .edu-session-table tr { break-inside:avoid; } }
 
+/* Compact program-card stickers on the catalog page. Homepage cards stay text-only. */
+.edu-card-image[data-kind="sticker"] {
+  aspect-ratio:auto;
+  height:clamp(70px, 7vw, 92px);
+  justify-content:center;
+  align-items:center;
+  padding:8px;
+  background:#e8e0fa;
+}
+.edu-card[data-group="edtech"] .edu-card-image[data-kind="sticker"] { background:#deedff; }
+.edu-card[data-group="camp"] .edu-card-image[data-kind="sticker"] { background:#d5f2ea; }
+.edu-card-image[data-kind="sticker"] img {
+  width:70px;
+  height:70px;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+}
+.edu-card:has(.edu-card-image[data-kind="sticker"]) .edu-card-copy { padding-top:14px; }
+.edu-card:has(.edu-card-image[data-kind="sticker"]) .edu-card-description {
+  display:block;
+  overflow:visible;
+  min-height:0;
+  margin-top:8px;
+}
+.edu-card:has(.edu-card-image[data-kind="sticker"]) .edu-card-meta { margin-top:12px; margin-bottom:12px; }
+.edu-card:has(.edu-card-image[data-kind="sticker"]) .edu-card-bottom { margin-top:auto; }
+@media(max-width:720px) {
+  .edu-card-image[data-kind="sticker"] { height:66px; padding:6px; }
+  .edu-card-image[data-kind="sticker"] img { width:54px; height:54px; }
+  .edu-card:has(.edu-card-image[data-kind="sticker"]) .edu-card-copy { padding-top:12px; }
+  .edu-card:has(.edu-card-image[data-kind="sticker"]) .edu-card-description { margin-top:7px; }
+  .edu-card:has(.edu-card-image[data-kind="sticker"]) .edu-card-meta { margin-top:9px; margin-bottom:9px; }
+}
+
 
 
