@@ -562,11 +562,10 @@ h3 { font-size: 22px; }
 .card:has(.thumb.off) { border-color: #ff7a45; }
 .card:has(.thumb.free) { border-color: #8b95a1; }
 .class-program-page { background: #f7f9fc; }
-.class-program-page .page-hero { padding: 44px 0; text-align: center; background: linear-gradient(110deg, #3d539e, #5b75bd); color: #fff; }
-.class-program-page .page-hero h1 { font-size: clamp(28px, 3vw, 42px); color: #fff; }
-.class-program-page .page-hero .kicker { color: #d8e4ff; }
-.class-program-page .page-hero .sub { color: #e8edfb; font-size: 15px; line-height: 1.7; }
-.class-program-lead { margin: 10px 0 14px; font-size: 20px; }
+.class-program-page .page-hero { padding: 28px 0 8px; text-align: left; background: transparent; border-bottom: 0; color: #111; }
+.class-program-page .page-hero h1 { margin-top: 8px; font-size: 32px; line-height: 1.35; letter-spacing: -1px; color: #111; }
+.class-program-page .page-hero .kicker { color: #111; }
+.class-program-page .page-hero .sub { margin-top: 8px; color: #111; font-size: 15px; line-height: 1.7; }
 .class-program-section { padding: 32px 0 64px; }
 .class-program-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; border-radius: 14px; background: #fff; border: 1px solid #edf0f5; }
 .class-program-heading h2 { margin: 0; font-size: 23px; }
@@ -658,8 +657,8 @@ h3 { font-size: 22px; }
 @media (max-width: 1000px) { .class-program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 @media (max-width: 600px) {
   .class-program-grid { grid-template-columns: 1fr; gap: 20px; }
-  .class-program-page .page-hero { padding: 32px 0; }
-  .class-program-lead { font-size: 17px; }
+  .class-program-page .page-hero { padding: 22px 0 4px; }
+  .class-program-page .page-hero h1 { font-size: 26px; }
   .class-program-heading { padding: 20px; }
   .class-program-guide { align-items: flex-start; padding: 18px; }
   .class-program-body { padding: 20px; }
