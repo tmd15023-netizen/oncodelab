@@ -877,6 +877,12 @@ function classApplicationClosed(status) {
   return classRecruitmentBadges(status).some((badge) => badge.tone === "closed" || badge.tone === "ended");
 }
 
+function classScheduleLine(summary) {
+  const text = String(summary || "").replace(/\s+/g, " ");
+  const match = text.match(/교육\s*일정\s*[:：]\s*(.+?)(?=\s*(?:진행\s*방식|오프라인\s*장소|교육\s*장소|교육\s*내용|교육\s*대상|수강료|준비물|목표\s*시험|추가\s*기출|$))/);
+  return match ? match[1].replace(/[,\s]+$/, "").trim() : "";
+}
+
 function renderHomePreviews() {
   const classes = document.getElementById("home-class-preview");
   const tests = document.getElementById("home-test-preview");
@@ -891,13 +897,17 @@ function renderHomePreviews() {
   }
   classes.innerHTML = classCache.length
     ? classCache.slice(0, 4).map((item) => {
-      const badges = classDisplayBadges(item.status);
-      return `<a class="home-preview-card" href="class-detail?id=${encodeURIComponent(item.id)}">
-        ${badges.length ? `<span class="home-preview-badges">${badges.map((badge) => `<span class="home-preview-status is-${badge.tone}">${badge.label}</span>`).join("")}</span>` : ""}
+      const schedule = classScheduleLine(item.summary);
+      return `<a class="home-preview-card home-class-card" href="class-detail?id=${encodeURIComponent(item.id)}">
         ${item.posterUrl
           ? `<span class="home-preview-art home-preview-art-image"><img src="${escapeHtml(assetUrl(item.posterUrl))}" alt="${escapeHtml(item.title)} 포스터" loading="lazy" decoding="async" /></span>`
           : `<span class="home-preview-art ${escapeHtml(item.tone || "live")}">${escapeHtml(item.label || "CLASS")}</span>`}
-        <span class="home-preview-copy"><strong>${escapeHtml(item.title)}</strong></span>
+        <span class="home-preview-copy">
+          <span class="home-class-category">${escapeHtml(item.label || "CLASS")}</span>
+          <strong>${escapeHtml(item.title)}</strong>
+          <span class="home-class-meta">${escapeHtml(item.status || "온라인 · 진행중")}</span>
+          ${schedule ? `<span class="home-class-meta">교육 일정 ${escapeHtml(schedule)}</span>` : ""}
+        </span>
       </a>`;
     }).join("")
     : `<p class="sub">현재 신청 가능한 Class가 없습니다.</p>`;

@@ -1609,6 +1609,11 @@ h3 { font-size: 22px; }
 .home-page .home-preview-copy small, .home-page .home-preview-copy > span { color: var(--muted); }
 .home-page .home-preview-copy strong, .home-page .home-test-card strong { font-size: 19px; color: var(--navy); }
 .home-page .home-preview-copy > span { line-height: 1.5; }
+.home-page .home-class-card .home-preview-copy { gap: 6px; }
+.home-page .home-class-card .home-preview-copy strong { font-size: 16px; line-height: 1.4; }
+.home-page .home-class-category { display: flex; align-items: center; gap: 6px; color: #6d5bd0; font-size: 13px; font-weight: 700; }
+.home-page .home-class-category::before { content: ""; width: 10px; height: 10px; flex: none; background: #8b7cf0; }
+.home-page .home-class-meta { color: #8a94a3; font-size: 13px; line-height: 1.45; }
 .home-page .home-test-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .home-page .home-test-card { display: grid; align-content: start; gap: 10px; padding: 22px; min-height: 180px; box-shadow: 0 8px 24px rgba(22, 50, 79, .11), 0 2px 6px rgba(22, 50, 79, .05); }
 .home-page .home-test-card > span:not(.home-test-label) { color: var(--muted); line-height: 1.5; }
