@@ -598,7 +598,7 @@ h3 { font-size: 22px; }
 .class-program-schedule { flex: 1; padding: 14px 16px; border-radius: 10px; background: #f7f9fc; }
 .class-program-schedule-label { color: #7b8798; font-size: 13px; }
 .class-program-schedule p { margin: 7px 0 0; color: #263b55; font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
-.class-program-action { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 46px; border-radius: 9px; background: #536eb6; color: #fff; font-weight: 600; }
+.class-program-action { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 46px; margin-top: auto; border-radius: 9px; background: #536eb6; color: #fff; font-weight: 600; }
 .class-program-action:hover { background: #3d569a; }
 .class-program-cover:focus-visible, .class-program-action:focus-visible { outline: 3px solid #ec945f; outline-offset: -3px; }
 .class-list-empty { grid-column: 1 / -1; text-align: center; padding: 48px 20px; color: #718096; }

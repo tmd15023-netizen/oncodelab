@@ -733,7 +733,6 @@ function renderClassPage() {
         </a>
         <div class="class-program-body">
           <p class="class-program-category">${escapeHtml(item.label || "CLASS")}${modes ? ` <span>${escapeHtml(modes)}</span>` : ""}</p>
-          <div class="class-program-schedule"><span class="class-program-schedule-label">교육 일정 / 안내</span><p>${escapeHtml(item.summary || "상세 페이지에서 교육 안내를 확인해 주세요.")}</p></div>
           ${actionHtml}
         </div>
       </article>`;
