@@ -897,8 +897,10 @@ function renderHomePreviews() {
   }
   classes.innerHTML = classCache.length
     ? classCache.slice(0, 4).map((item) => {
+      const badges = classDisplayBadges(item.status);
       const schedule = classScheduleLine(item.summary);
       return `<a class="home-preview-card home-class-card" href="class-detail?id=${encodeURIComponent(item.id)}">
+        ${badges.length ? `<span class="home-preview-badges">${badges.map((badge) => `<span class="home-preview-status is-${badge.tone}">${badge.label}</span>`).join("")}</span>` : ""}
         ${item.posterUrl
           ? `<span class="home-preview-art home-preview-art-image"><img src="${escapeHtml(assetUrl(item.posterUrl))}" alt="${escapeHtml(item.title)} 포스터" loading="lazy" decoding="async" /></span>`
           : `<span class="home-preview-art ${escapeHtml(item.tone || "live")}">${escapeHtml(item.label || "CLASS")}</span>`}
