@@ -689,7 +689,9 @@ h3 { font-size: 22px; }
 .class-detail-back { display: inline-block; margin-bottom: 30px; color: var(--muted); font-weight: 750; }
 .class-detail-head h1 { margin: 8px 0 12px; color: var(--navy); font-size: clamp(34px, 5vw, 54px); line-height: 1.18; }
 .class-detail-status { color: var(--orange); font-weight: 850; }
-.class-detail-summary { margin-top: 12px; color: var(--muted); font-size: 19px; line-height: 1.7; white-space: pre-line; }
+.class-detail-description { margin-top: 28px; }
+.class-detail-description h2 { margin: 0 0 12px; color: var(--navy); font-size: 24px; }
+.class-detail-summary { margin: 0; color: var(--text); font-size: 17px; line-height: 1.8; white-space: pre-line; }
 .class-detail-poster { width: min(720px, 100%); margin: 0 auto; }
 .class-detail-poster img { display: block; width: 100%; height: auto; background: #fff; box-shadow: var(--shadow); }
 .class-detail-no-poster { padding: 48px 24px; border: 1px dashed var(--line); background: #fff; color: var(--muted); text-align: center; }

@@ -762,11 +762,11 @@ function renderClassDetailPage() {
       <p class="kicker">${escapeHtml(item.label || "CLASS")}</p>
       <h1>${escapeHtml(item.title)}</h1>
       <p class="class-detail-status">${escapeHtml(item.status || "온라인 · 진행중")}</p>
-      <p class="class-detail-summary">${escapeHtml(item.summary || "")}</p>
     </div>
     ${item.posterUrl
       ? `<figure class="class-detail-poster"><img src="${escapeHtml(assetUrl(item.posterUrl))}" alt="${escapeHtml(item.title)} 교육 안내 포스터" /></figure>`
       : `<div class="class-detail-no-poster">등록된 교육 안내 포스터가 없습니다.</div>`}
+    ${item.summary ? `<section class="class-detail-description"><h2>교육 설명</h2><p class="class-detail-summary">${escapeHtml(item.summary)}</p></section>` : ""}
     <section class="class-detail-apply">
       <h2>교육 신청</h2>
       <div id="class-detail-apply-box"></div>
@@ -898,7 +898,7 @@ function renderHomePreviews() {
         ${item.posterUrl
           ? `<span class="home-preview-art home-preview-art-image"><img src="${escapeHtml(assetUrl(item.posterUrl))}" alt="${escapeHtml(item.title)} 포스터" loading="lazy" decoding="async" /></span>`
           : `<span class="home-preview-art ${escapeHtml(item.tone || "live")}">${escapeHtml(item.label || "CLASS")}</span>`}
-        <span class="home-preview-copy"><small>${escapeHtml(item.status || "온라인 · 진행중")}</small><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.summary || "")}</span></span>
+        <span class="home-preview-copy"><strong>${escapeHtml(item.title)}</strong></span>
       </a>`;
     }).join("")
     : `<p class="sub">현재 신청 가능한 Class가 없습니다.</p>`;
